@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Inscripciones - Torneo Privado Clash Royale</title>
+  <style>
+    :root{--bg:#0b3658;--card:rgba(255,255,255,0.06);--accent:#ffd700;--btn:#00c853;--muted:rgba(255,255,255,0.8)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#0b3658,#1b4f72);color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+    .card{width:100%;max-width:520px;background:var(--card);padding:22px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.5)}
+    h1{margin:0 0 8px;font-size:22px;color:var(--accent);text-align:center}
+    p.lead{text-align:center;margin:6px 0 18px;color:var(--muted)}
+    label{display:block;font-size:13px;margin-top:10px;color:var(--muted)}
+    input[type="text"], input[type="email"]{width:100%;padding:10px;margin-top:6px;border-radius:6px;border:0;background:rgba(255,255,255,0.06);color:#fff}
+    .row{display:flex;gap:10px}
+    .price{font-weight:700;color:#fff;background:rgba(0,0,0,0.25);padding:8px;border-radius:6px;text-align:center;margin-top:12px}
+    button.primary{width:100%;margin-top:14px;padding:12px;background:var(--btn);border:0;border-radius:8px;color:#fff;font-weight:700;cursor:pointer}
+    button.secondary{width:100%;margin-top:8px;padding:10px;background:transparent;border:1px solid rgba(255,255,255,0.12);border-radius:8px;color:var(--muted);cursor:pointer}
+    .muted{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
+    .success{background:rgba(0,200,100,0.12);padding:10px;border-radius:8px;color:#b9ffd0;margin-top:12px}
+    .small{font-size:12px;color:var(--muted)}
+    footer{margin-top:14px;text-align:center;font-size:12px;color:var(--muted)}
+    .actions{display:flex;gap:10px}
+    @media(max-width:420px){.row{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <h1>🏆 Torneo Privado - Clash Royale</h1>
+    <p class="lead">Inscribite ahora — Entrada $500 ARS • Cupos limitados</p>
+
+    <form id="form">
+      <label for="player">Nombre en Clash Royale (obligatorio)</label>
+      <input id="player" name="player" type="text" placeholder="Ej. KingMateo" required />
+
+      <label for="playerid">ID de jugador (opcional)</label>
+      <input id="playerid" name="playerid" type="text" placeholder="Ej. #ABC123" />
+
+      <label for="email">Email (opcional, para confirmación)</label>
+      <input id="email" name="email" type="email" placeholder="tu@ejemplo.com" />
+
+      <div class="price">Entrada: $500 ARS</div>
+
+      <button id="payBtn" class="primary" type="submit">Inscribirme y Pagar</button>
+
+      <button id="mpBtn" type="button" class="secondary">Pagar con Mercado Pago (link directo)</button>
+
+      <div id="message" class="muted small" aria-live="polite"></div>
+      <div id="ok" class="success" style="display:none"></div>
+    </form>
+
+    <footer>
+      No afiliado a Supercell • Cambia el link de Mercado Pago si lo tenés
+    </footer>
+  </div>
+
+  <script>
+    // CONFIGURADO con tu número (Argentina)
+    // WhatsApp en formato internacional sin '+' ni espacios: 549 + código de área + número
+    const ORGANIZER_WHATSAPP = "5491149271814"; // <-- tu número: 11 4927-1814 (Argentina)
+
+    // Si ya tenés un link directo de Mercado Pago (opcional), pégalo aquí:
+    const MERCADOPAGO_LINK = ""; // ejemplo: "https://www.mercadopago.com.ar/checkout/v1/redirect?pref_id=XXXXX"
+
+    const form = document.getElementById('form');
+    const payBtn = document.getElementById('payBtn');
+    const mpBtn = document.getElementById('mpBtn');
+    const message = document.getElementById('message');
+    const ok = document.getElementById('ok');
+
+    if (!MERCADOPAGO_LINK) {
+      mpBtn.style.display = 'none';
+    } else {
+      mpBtn.addEventListener('click', () => {
+        window.open(MERCADOPAGO_LINK, '_blank');
+      });
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      message.textContent = '';
+      ok.style.display = 'none';
+
+      const player = document.getElementById('player').value.trim();
+      const playerid = document.getElementById('playerid').value.trim();
+      const email = document.getElementById('email').value.trim();
+
+      if (!player) {
+        message.textContent = 'Por favor ingresa tu nombre en Clash Royale.';
+        return;
+      }
+
+      const textParts = [
+        'Quiero inscribirme al Torneo Privado Clash Royale',
+        'Nomecho "# torneo-clash" >> README.md 
+git init 
+git add README.md 
+git commit -m "primer commit" 
+git branch -M main 
+git remote add origin https://github.com/mateojoaquinquiroga20132013-dot/torneo-clash.git
+ git push -u origin mainecho "# torneo-clash" >> README.md 
+git init 
+git add README.md 
+git commit -m "primer commit" 
+git branch -M main 
+git remote add origin https://github.com/mateojoaquinquiroga20132013-dot/torneo-clash.git
+ git push -u origin mainecho "# torneo-clash" >> README.md 
+git init 
+git add README.md 
+git commit -m "primer commit" 
+git branch -M main 
+git remote add origin https://github.com/mateojoaquinquiroga20132013-dot/torneo-clash.git
+ git push -u origin mainecho "# torneo-clash" >> README.md 
+git init 
+git add README.md 
+git commit -m "primer commit" 
+git branch -M main 
+git remote add origin https://github.com/mateojoaquinquiroga20132013-dot/torneo-clash.git
+ git push -u origin mainecho "# torneo-clash" >> README.md 
+git init 
+git add README.md 
+git commit -m "primer commit" 
+git branch -M main 
+git remote add origin https://github.com/mateojoaquinquiroga20132013-dot/torneo-clash.git
+ git push -u origin mainecho "# torneo-clash" >> README.md 
+git init 
+git add README.md 
+git commit -m "primer commit" 
+git branch -M main 
+git remote add origin https://github.com/mateojoaquinquiroga20132013-dot/torneo-clash.git
+ git push -u origin mainecho "# torneo-clash" >> README.md 
+git init 
+git add README.md 
+git commit -m "primer commit" 
+git branch -M main 
+git remote add origin https://github.com/mateojoaquinquiroga20132013-dot/torneo-clash.git
+ git push -u origin mainecho "# torneo-clash" >> README.md 
+git init 
+git add README.md 
+git commit -m "primer commit" 
+git branch -M main 
+git remote add origin https://github.com/mateojoaquinquiroga20132013-dot/torneo-clash.git
+ git push -u origin mainecho "# torneo-clash" >> README.md 
+git init 
+git add README.md 
+git commit -m "primer commit" 
+git branch -M main 
+git remote add origin https://github.com/mateojoaquinquiroga20132013-dot/torneo-clash.git
+ git push -u origin mainbre:' + player,
+        playerid ? ('ID:' + playerid) : '',
+        email ? ('Email:' + email) : '',
+        'Entrada:$500 ARS'
+      ].filter(Boolean);
+
+      const text = encodeURIComponent(textParts.join(' | '));
+      const waLink = `https://wa.me/${ORGANIZER_WHATSAPP}?text=${text}`;
+
+      ok.style.display = 'block';
+      ok.innerHTML = `
+        ✅ ¡Formulario recibido! Para completar la inscripción, hace click en el botón de abajo y envía el mensaje por WhatsApp.
+        <div style="margin-top:10px;">
+          <a href="${waLink}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 12px;background:#25D366;color:#fff;border-radius:8px;text-decoration:none;font-weight:700">Pagar / Contactar por WhatsApp</a>
+        </div>
+        <div style="margin-top:8px" class="small">Si ya pagaste por Mercado Pago, envíanos el comprobante por WhatsApp.</div>
+      `;
+
+      try { navigator.clipboard.writeText(decodeURIComponent(text.replace(/\|/g, '|'))).catch(()=>{}); } catch(e){}
+    });
+  </script>
+</body>
+</html>
